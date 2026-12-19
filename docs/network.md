@@ -30,12 +30,19 @@ Plugins in use: `os-node_exporter`, `os-telegraf` (see
 | Hostname | Path | Backend |
 | --- | --- | --- |
 | frigate.knowles.xyz | Cloudflare tunnel in CT 106 | Frigate |
-| docker2.knowles.xyz | Cloudflare tunnel in CT 106 | Portainer |
+| docker.knowles.xyz | Cloudflare tunnel in CT 106 | Portainer |
 | grafana.knowles.xyz | Cloudflare tunnel in CT 106 | Grafana, 192.168.1.240:3000 |
-| proxmox.knowles.xyz, genmon.knowles.xyz | a second tunnel, not managed from CT 106 | wernstrom :8006; generator monitor 192.168.3.71 |
+| alerts.knowles.xyz | Cloudflare tunnel in CT 106 | Karma, 192.168.1.240:8080 |
+| proxmox.knowles.xyz | Cloudflare tunnel in CT 106 | wernstrom :8006 |
+| genmon.knowles.xyz | a second tunnel, not managed from CT 106 | generator monitor 192.168.3.71 |
 
 The CT 106 tunnel runs as the `cloudflare-tunnel` container with host
 networking and a token. Every public host requires a Cloudflare Access login.
+
+To add a hostname, add the Access application first and the tunnel route second,
+so it is never public without a login. If it then fails with
+`DNS_PROBE_FINISHED_NXDOMAIN`, the router or browser cached an earlier "no such
+address" answer. The router can hold one for up to 30 minutes.
 
 ## Internal reverse proxy
 

@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-18 | Installed Karma as the alert UI at alerts.knowles.xyz. Removed Ollama from CT 106 (no models, unused), freeing 3 GB |
 | 2026-12-18 | Replaced the UPS battery. Added `ups-guard` for clean shutdowns and UPS alerts |
 | 2026-12-18 | CT 106's root disk reached 88% because of old Frigate images. Removed six, which brought it to 46%, and added the weekly `frigate-image-prune` job |
 | 2026-12-14 | wernstrom and calculon lost power together at 21:07, about three hours after the UPS asked for a new battery. Filesystems recovered cleanly. NUT's own shutdown attempt failed because it runs in a container |
