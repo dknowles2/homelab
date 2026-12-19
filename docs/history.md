@@ -6,7 +6,9 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-18 | Replaced the UPS battery. Added `ups-guard` for clean shutdowns and UPS alerts |
 | 2026-12-18 | CT 106's root disk reached 88% because of old Frigate images. Removed six, which brought it to 46%, and added the weekly `frigate-image-prune` job |
+| 2026-12-14 | wernstrom and calculon lost power together at 21:07, about three hours after the UPS asked for a new battery. Filesystems recovered cleanly. NUT's own shutdown attempt failed because it runs in a container |
 | 2026-09-25 | Alerting built (vmalert + Alertmanager, 26 rules). The email password file was left empty, so nothing was delivered until 2026-12-18 |
 | 2026-09-25 | Removed leela's old WAN forwards (80, 443, 8555), a WAN SSH forward to 192.168.1.12, and leela's alias, DNS override, DHCP mapping and IoT rules. Fixed the NPM printer host (dead vouch auth). Reclaimed ~63 GB of ghost backups, ISOs and unused Frigate models |
 | 2026-09-25 | Added the daily host config backup |

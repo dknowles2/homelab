@@ -28,7 +28,7 @@ boot. Every root disk lives on `nvmepool`.
   | cloudflare-tunnel | Cloudflare tunnel connector |
   | watchtower | Automatic image updates |
   | rtl-433 | SDR receiver for 433 MHz sensors |
-  | nut-upsd | UPS monitor, port 3493 |
+  | nut-upsd | Serves UPS status on port 3493 (see [Power and UPS](power.md)) |
   | gdrive_sync | Google Drive sync |
 
 ### Image cleanup

@@ -22,17 +22,19 @@ port 9093.
 
 ```mermaid
 flowchart LR
-    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>26 rules, every 1 min"]
+    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>30 rules, every 1 min"]
     vmalert --> am["Alertmanager<br/>group, inhibit, repeat"]
     am --> gmail["Gmail SMTP<br/>smtp.gmail.com:587"]
     vmalert -. alert state .-> vm
+    ups["ups-guard on wernstrom"] --> am
 ```
 
 - Rules: `/etc/vmalert/rules/homelab.yml`. Alert state is written back to
   VictoriaMetrics, so pending `for:` timers survive a restart.
 - Routing: `/etc/prometheus/alertmanager.yml`. Alerts are grouped by alert
   name and instance and repeat every 12 h; a resolved alert also sends a mail.
-  The sender is the same Gmail account PVE uses.
+  The sender is the same Gmail account PVE uses. UpsOnBattery and
+  UpsShuttingDown skip the 30 s grouping delay.
 - Active alerts show at http://192.168.1.240:9093 and in Grafana through the
   Alertmanager datasource.
 
@@ -65,7 +67,14 @@ flowchart LR
 | backups | BackupMetricsMissing | backup exporter silent for 30 min | warning |
 | frigate | CoralInferenceSlow | inference over 50 ms for 10 min | critical |
 | frigate | CameraDown | a camera at 0 fps, unless it has been dark all week | warning |
+| ups | UpsReplaceBattery | the UPS asks for a new battery for 5 min | critical |
+| ups | UpsLowBattery | battery still low after 15 min | warning |
+| ups | UpsNotResponding | UPS status unreadable for 10 min | warning |
+| ups | UpsGuardStopped | ups-guard stopped or in dry-run mode | critical |
 | meta | Watchdog | always firing; heartbeat for a dead-man's switch | none |
+
+`ups-guard` sends two more critical alerts directly, without a rule:
+UpsOnBattery and UpsShuttingDown (see [Power and UPS](power.md)).
 
 Inhibitions: DiskSmartUnhealthy suppresses DiskBadSectors on the same disk, and
 ScrapePipelineDead suppresses all warnings.
