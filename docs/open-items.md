@@ -10,8 +10,8 @@ As of 2026-11-21.
       healthchecks.io), so a dead CT 108 or host still pages
 - [ ] Copy backups off-site: the host config archive first (~650 KB/day), then
       the vzdump archives
-- [ ] Restore admin SSH access to calculon (the key was rejected on
-      2026-11-21), then reverify [Network](network.md)
+- [ ] Restore admin SSH access to calculon (it refused the key on
+      2026-12-18), then reverify [Network](network.md)
 - [ ] Untick the pf input in OPNsense Services → Telegraf → Input
 - [ ] Remove `two_node: 1` from corosync the next time farnsworth is on, and
       bump `config_version` to 7

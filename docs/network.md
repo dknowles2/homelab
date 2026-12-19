@@ -4,7 +4,8 @@ No service is reachable from the internet by port forward. Public hostnames go
 through Cloudflare tunnels with Cloudflare Access in front.
 
 The router details below were last verified on 2026-09-25. SSH to calculon
-rejected the admin key on 2026-11-21, so they could not be rechecked.
+failed on 2026-11-21, and on 2026-12-18 it refused the admin key, so they
+could not be rechecked.
 
 ## Router: calculon (192.168.1.1)
 
