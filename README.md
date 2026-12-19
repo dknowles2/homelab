@@ -9,7 +9,7 @@ but stays powered off except for experiments.
 
 ```mermaid
 flowchart TB
-    cf["Cloudflare tunnels + Access<br/>frigate / docker / proxmox<br/>grafana / alerts"]
+    cf["Cloudflare tunnels + Access<br/>frigate / docker / proxmox / grafana"]
     calc["calculon<br/>OPNsense router, 192.168.1.1"]
     subgraph wern["wernstrom: Proxmox VE 9.2, 192.168.1.9"]
         direction TB
@@ -21,7 +21,7 @@ flowchart TB
         subgraph cts["LXC containers"]
             docker["106 docker<br/>Frigate, NPM, cloudflared"]
             samba["107 samba<br/>SMB shares"]
-            metrics["108 metrics<br/>VictoriaMetrics, Grafana, Karma"]
+            metrics["108 metrics<br/>VictoriaMetrics, Grafana"]
         end
         subgraph storage["Storage"]
             nvmepool["nvmepool<br/>guest disks, snapshots"]

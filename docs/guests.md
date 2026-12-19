@@ -10,7 +10,7 @@ boot. Every root disk lives on `nvmepool`.
 | 105 | haos | VM | Home Assistant OS | 192.168.1.11 | 2 | 4 GiB | 50 GB |
 | 106 | docker | LXC, unprivileged | Docker host for Frigate and other containers | 192.168.1.4 (DHCP) | 10 | 8 GiB, no swap | 36 GB |
 | 107 | samba | LXC, unprivileged | SMB shares: backups, Time Machine, Duplicati, scans | 192.168.1.3 (static) | 2 | 1 GiB | 8 GB |
-| 108 | metrics | LXC, unprivileged | VictoriaMetrics, vmagent, vmalert, Alertmanager, Karma, Grafana | 192.168.1.240 (DHCP) | 2 | 2 GiB | 32 GB |
+| 108 | metrics | LXC, unprivileged | VictoriaMetrics, vmagent, vmalert, Alertmanager, Grafana | 192.168.1.240 (DHCP) | 2 | 2 GiB | 32 GB |
 
 ## CT 106 docker
 

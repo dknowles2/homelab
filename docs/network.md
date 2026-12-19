@@ -32,7 +32,6 @@ Plugins in use: `os-node_exporter`, `os-telegraf` (see
 | frigate.knowles.xyz | Cloudflare tunnel in CT 106 | Frigate |
 | docker.knowles.xyz | Cloudflare tunnel in CT 106 | Portainer |
 | grafana.knowles.xyz | Cloudflare tunnel in CT 106 | Grafana, 192.168.1.240:3000 |
-| alerts.knowles.xyz | Cloudflare tunnel in CT 106 | Karma, 192.168.1.240:8080 |
 | proxmox.knowles.xyz | Cloudflare tunnel in CT 106 | wernstrom :8006 |
 | genmon.knowles.xyz | a second tunnel, not managed from CT 106 | generator monitor 192.168.3.71 |
 
