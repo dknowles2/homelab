@@ -6,7 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
-| 2026-09-25 | Alerting built (vmalert + Alertmanager, 26 rules). Email delivery was never configured: the password file was left empty |
+| 2026-09-25 | Alerting built (vmalert + Alertmanager, 26 rules). The email password file was left empty, so nothing was delivered until 2026-12-18 |
 | 2026-09-25 | Removed leela's old WAN forwards (80, 443, 8555), a WAN SSH forward to 192.168.1.12, and leela's alias, DNS override, DHCP mapping and IoT rules. Fixed the NPM printer host (dead vouch auth). Reclaimed ~63 GB of ghost backups, ISOs and unused Frigate models |
 | 2026-09-25 | Added the daily host config backup |
 | 2026-09-20 | Extended sanoid/syncoid from 2 guests to all 6. Tightened vzdump's `is_mountpoint` to `/tank/pve-backups` |

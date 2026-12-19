@@ -2,8 +2,8 @@
 
 As of 2026-11-21.
 
-- [ ] Put the Gmail app password in CT 108 so alerts are delivered (see
-      [Alerting](alerting.md))
+- [x] Put the Gmail app password in CT 108 so alerts are delivered (done
+      2026-12-18, see [Alerting](alerting.md))
 - [ ] Investigate GuestSwapFail on VM 101 elzar, firing since 2026-11-21.
       Host swap is at 4.6 of 7.1 GiB
 - [ ] Set up an external dead-man's switch for the Watchdog alert (for example
