@@ -1,7 +1,7 @@
 # Storage
 
 Two ZFS pools hold guests and backups. Frigate recordings sit on two separate
-ext4 disks joined by mergerfs. Both pools scrubbed clean on 2026-11-08, and
+ext4 disks joined by mergerfs. Both pools scrubbed clean on 2026-12-18, and
 every disk showed zero reallocated or pending sectors on 2026-11-21.
 
 ## Pools and filesystems
