@@ -13,8 +13,8 @@
 1. Confirm `dkms status gasket` lists the new kernel as installed.
 2. `proxmox-boot-tool kernel pin <version> --next-boot` boots it once; the next
    reboot returns to the pinned kernel.
-3. Watch Coral inference for at least a day. The 7.0 regression showed only
-   under load and survived a Frigate restart.
+3. Watch Coral inference for at least a day. The 7.0 regression took
+   inference from ~8 ms to ~700 ms, and a Frigate restart did not clear it.
 4. If it is good: `proxmox-boot-tool kernel pin <version>`. If not: reboot.
 
 ## Restore a guest
@@ -25,7 +25,7 @@
 - **To a weekly point, or if nvmepool is lost:** restore the vzdump archive
   from storage `tank-backups` in the PVE UI.
 - **If nvmepool is lost but tank survives:** `zfs send` the replica from
-  `tank/backup/<disk>` back to a new pool. It is up to 1 h behind.
+  `tank/backup/<disk>` back to a new pool. It is up to about 1 h 15 min behind.
 
 ## Rebuild the host (boot module dies)
 
@@ -38,7 +38,7 @@
    `gasket-dkms` and the kernel headers, then pin the kernel.
 5. Reboot. Guests start from their existing disks.
 
-## Add a guest to the 15-minute backups
+## Add a guest to the snapshot and replication schedule
 
 1. In `/etc/sanoid/sanoid.conf`, add `[nvmepool/<disk>]` with
    `use_template = production` and `[tank/backup/<disk>]` with
