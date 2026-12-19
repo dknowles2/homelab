@@ -18,7 +18,9 @@ As of 2026-11-21.
 - [ ] Untick the pf input in OPNsense Services → Telegraf → Input
 - [ ] Remove `two_node: 1` from corosync the next time farnsworth is on, and
       bump `config_version` to 7
-- [ ] Document which VLAN carries which subnet
+- [x] Document which VLAN carries which subnet (done 2026-12-18, see
+      [Network](network.md#vlans))
+- [ ] Document which Wi-Fi network uses which VLAN (set in UniFi)
 - [ ] Plan a replacement for nvmepool's Intel 660p: 44% of rated endurance
       used, up from 28% in September
 - [ ] Plan replacements for the 7+ year old tank disks
