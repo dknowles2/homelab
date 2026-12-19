@@ -35,24 +35,26 @@ flowchart LR
   name and instance and repeat every 12 h; a resolved alert also sends a mail.
   The sender is the same Gmail account PVE uses. UpsOnBattery and
   UpsShuttingDown skip the 30 s grouping delay.
-- Active alerts show in Karma at https://alerts.knowles.xyz, and in Grafana
-  through the Alertmanager datasource.
 
-## Web UI (Karma)
+## Viewing and silencing alerts
 
-Debian's Alertmanager package has no web UI, so
-[Karma](https://github.com/prymitive/karma) provides one, including silences.
+Use Grafana. Debian's Alertmanager package has no web UI of its own.
 
-- Public at https://alerts.knowles.xyz behind Cloudflare Access. On the LAN,
-  http://192.168.1.240:8080 works without a login.
-- Version 0.134, installed by hand from the GitHub release, so apt does not
-  update it. Binary `/opt/karma/karma`, config `/etc/karma/karma.yaml`, service
-  `karma.service`.
-- Watchdog is hidden from the list. Karma shows an error if it ever stops
-  firing.
-- "View in Alertmanager" in alert emails opens Karma. That address is
-  `--web.external-url` in `/etc/default/prometheus-alertmanager`;
-  `--web.route-prefix=/` keeps the local API paths unchanged.
+- [Active alerts](https://grafana.knowles.xyz/alerting/groups?alertmanager=Alertmanager)
+- [Silences](https://grafana.knowles.xyz/alerting/silences?alertmanager=Alertmanager)
+
+If a page looks empty, check that the drop-down near the top says
+**Alertmanager**, not **Grafana**. Grafana's own alerting is separate and not
+used here.
+
+"View in Grafana" in alert emails opens the active alerts page. Two files on
+CT 108 set that link:
+
+- `/etc/prometheus/alertmanager_templates/homelab.tmpl` sets the button name and
+  page.
+- `/etc/default/prometheus-alertmanager` sets the host with
+  `--web.external-url`. `--web.route-prefix=/` keeps the local API paths
+  unchanged.
 
 ## Rules
 
