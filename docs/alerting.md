@@ -35,8 +35,24 @@ flowchart LR
   name and instance and repeat every 12 h; a resolved alert also sends a mail.
   The sender is the same Gmail account PVE uses. UpsOnBattery and
   UpsShuttingDown skip the 30 s grouping delay.
-- Active alerts show at http://192.168.1.240:9093 and in Grafana through the
-  Alertmanager datasource.
+- Active alerts show in Karma at https://alerts.knowles.xyz, and in Grafana
+  through the Alertmanager datasource.
+
+## Web UI (Karma)
+
+Debian's Alertmanager package has no web UI, so
+[Karma](https://github.com/prymitive/karma) provides one, including silences.
+
+- Public at https://alerts.knowles.xyz behind Cloudflare Access. On the LAN,
+  http://192.168.1.240:8080 works without a login.
+- Version 0.134, installed by hand from the GitHub release, so apt does not
+  update it. Binary `/opt/karma/karma`, config `/etc/karma/karma.yaml`, service
+  `karma.service`.
+- Watchdog is hidden from the list. Karma shows an error if it ever stops
+  firing.
+- "View in Alertmanager" in alert emails opens Karma. That address is
+  `--web.external-url` in `/etc/default/prometheus-alertmanager`;
+  `--web.route-prefix=/` keeps the local API paths unchanged.
 
 ## Rules
 

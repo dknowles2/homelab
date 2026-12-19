@@ -12,6 +12,7 @@ community-scripts VictoriaMetrics and Grafana scripts.
 | vmagent | 8429 | Scrapes the targets below; config `/etc/vmagent/scrape.yml` |
 | vmalert | 8880 | Evaluates alert rules (see [Alerting](alerting.md)) |
 | prometheus-alertmanager | 9093 | Routes alerts to email |
+| karma | 8080 | Web UI for viewing and silencing alerts, public at alerts.knowles.xyz (see [Alerting](alerting.md)) |
 | grafana-server | 3000 | Dashboards, public at grafana.knowles.xyz. Datasources are file-provisioned: VictoriaMetrics (uid `victoriametrics`) and Alertmanager |
 
 VictoriaMetrics binaries live in `/opt/victoriametrics`. Grafana's root URL is
