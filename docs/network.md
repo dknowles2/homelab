@@ -3,20 +3,15 @@
 No service is reachable from the internet by port forward. Public hostnames go
 through Cloudflare tunnels with Cloudflare Access in front.
 
-The router details below were last verified on 2026-09-25. SSH to calculon
-failed on 2026-11-21, and on 2026-12-18 it refused the admin key, so they
-could not be rechecked.
+The VLANs below were read from the router on 2026-12-18. The other router
+details were last verified on 2026-09-25: SSH to calculon failed on 2026-11-21,
+and on 2026-12-18 it refused the admin key.
 
 ## Router: calculon (192.168.1.1)
 
 - WAN is `re1`, on Verizon FiOS.
-- Internal VLAN interfaces: `vlan001`, `vlan010`, `vlan020`, `vlan030`, `vlan099`.
-- The main LAN is 192.168.1.0/24. The UniFi controller lives on VLAN 99 at
-  192.168.9.2.
-- Other DHCP pools: 192.168.0.100–245, 192.168.2.100–254, 192.168.3.6–254.
-  Which VLAN carries which pool is not documented yet.
-- `opt1` carries the trusted IoT devices (`trusted_iot_devices` alias).
-- DHCP: ISC dhcpd on vlan001, vlan010, vlan030 and vlan099.
+- All VLANs are tagged on `re0`. See [VLANs](#vlans).
+- DHCP: ISC dhcpd on every VLAN except Cameras.
 - DNS: ctrld listens on :53 and forwards to Unbound on :5555. Local names live
   under `i.knowles.xyz`.
 - Remaining WAN port forwards: UDP 45000–65535 to two Nintendo Switch consoles.
@@ -24,6 +19,37 @@ could not be rechecked.
 
 Plugins in use: `os-node_exporter`, `os-telegraf` (see
 [Monitoring](monitoring.md)).
+
+## VLANs
+
+The main LAN is VLAN 10 (User). In every subnet the router is `.1`.
+
+| VLAN | Name | Subnet | DHCP pool | Local domain | What's on it |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Default | 192.168.0.0/24 | .100–.245 | `n.knowles.xyz` | Nothing seen on 2026-12-18 |
+| 10 | User | 192.168.1.0/24 | .10–.254 | `i.knowles.xyz` | Computers, phones, wernstrom and all its guests except unifi |
+| 20 | Cameras | 192.168.2.0/24 | Off | `c.knowles.xyz` | Security cameras recorded by Frigate |
+| 30 | IOT | 192.168.3.0/24 | .6–.254 | `iot.knowles.xyz` | Smart plugs and switches, speakers, appliances, thermostat, generator monitor |
+| 40 | Restricted | 192.168.4.0/24 | .100–.254 | `r.knowles.xyz` | Nothing seen on 2026-12-18. First appeared in the metrics on 2026-10-12 |
+| 99 | Management | 192.168.9.0/24 | .100–.254 | `n.knowles.xyz` | UniFi controller, access points and switch |
+
+OPNsense uses different names in different places:
+
+| VLAN | Device | OPNsense interface |
+| --- | --- | --- |
+| 1 | `vlan001` | `lan` (not the main LAN, despite the name) |
+| 10 | `vlan010` | `opt3` |
+| 20 | `vlan020` | `opt2` |
+| 30 | `vlan030` | `opt1` |
+| 40 | `vlan040` | `opt5` |
+| 99 | `vlan099` | `opt4` |
+
+- **On wernstrom:** VLAN 10 arrives untagged, so a guest with no tag joins the
+  main LAN. VM 100 unifi uses `tag=99`.
+- **Cameras** need a fixed address, because DHCP is off there.
+- **IPv6** is on for User and Restricted only.
+- **Firewall rules** between VLANs are left out on purpose, because this
+  repository is public.
 
 ## Public access
 
