@@ -22,7 +22,7 @@ boot. Every root disk lives on `nvmepool`.
 
   | Container | Purpose |
   | --- | --- |
-  | frigate (0.18.2) | NVR with Coral object detection |
+  | frigate (0.18.4) | NVR with Coral object detection |
   | nginx-proxy-manager | Internal reverse proxy and certificates (ports 80, 81, 443) |
   | portainer (EE) + portainer_agent | Docker management UI |
   | cloudflare-tunnel | Cloudflare tunnel connector |
@@ -30,6 +30,21 @@ boot. Every root disk lives on `nvmepool`.
   | rtl-433 | SDR receiver for 433 MHz sensors |
   | nut-upsd | UPS monitor, port 3493 |
   | gdrive_sync | Google Drive sync |
+
+### Image cleanup
+
+Watchtower removes only the images it replaces. Frigate is upgraded by changing
+its version tag, so each upgrade used to leave about 3 GB behind.
+`frigate-image-prune.timer` in CT 106 runs `/usr/local/sbin/frigate-image-prune`
+every Sunday at 04:30. It keeps the Frigate image in use plus the newest other
+one for rollback, removes the rest, and leaves all other images alone. If no
+container uses a Frigate image, it stops without deleting anything.
+
+To see what it would remove:
+
+```bash
+ssh root@wernstrom "pct exec 106 -- frigate-image-prune --dry-run"
+```
 
 ### Frigate
 
