@@ -48,10 +48,12 @@ Cluster `homelab`:
 | `/usr/local/sbin/pve-cgroup-metrics` + `.timer` (30 s) | Per-guest and per-container cgroup memory, CPU, PSI and swap metrics for node_exporter |
 | `/usr/local/sbin/backup-metrics` + `.timer` (5 min) | Exports newest snapshot, replica, vzdump and host-backup timestamps |
 | `/usr/local/sbin/pve-host-backup` + `.timer` (daily 03:00) | Host configuration archive (see [Backups](backups.md)) |
+| `/usr/local/sbin/ups-guard` + `.service` | Clean shutdown on low UPS battery, and UPS metrics (see [Power and UPS](power.md)) |
 | `/etc/cron.d/syncoid` | Six replication jobs every 15 min |
 | `/etc/sanoid/sanoid.conf` | Snapshot policy for six datasets and their replicas |
 | `/etc/systemd/journald.conf.d/size.conf` | Caps the journal at 500 MB |
 | `/etc/default/prometheus-node-exporter` | Removes Debian's `/mnt` exclusion so the Frigate disks are monitored |
+| `openipmi.service` masked | wernstrom has no IPMI hardware. The package came with node_exporter and failed at every boot |
 | `/etc/pve/notifications.cfg` | Emails all PVE notifications via Gmail except successful backups |
 | `/etc/pve/status.cfg` | Sends PVE metrics to VictoriaMetrics over the InfluxDB protocol |
 | `scrub-watch.sh`, `resilver-watch.sh`, `zspin-*.sh`, `backup-copy.sh`, `blinkpull.sh` | Older helper scripts in `/usr/local/sbin`; purpose not reviewed |

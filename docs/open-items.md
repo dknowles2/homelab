@@ -6,6 +6,9 @@ As of 2026-11-21.
       2026-12-18, see [Alerting](alerting.md))
 - [ ] Investigate GuestSwapFail on VM 101 elzar, firing since 2026-11-21.
       Host swap is at 4.6 of 7.1 GiB
+- [ ] Unplug the UPS for about 20 seconds to test `ups-guard` for real (see
+      [Power and UPS](power.md))
+- [ ] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
 - [ ] Set up an external dead-man's switch for the Watchdog alert (for example
       healthchecks.io), so a dead CT 108 or host still pages
 - [ ] Copy backups off-site: the host config archive first (~650 KB/day), then
