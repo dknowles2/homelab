@@ -1,14 +1,22 @@
 # Alerting
 
-> **Alerts are evaluated but not delivered.** As of 2026-11-21 the Gmail
-> app-password file `/etc/prometheus/gmail-app-password` in CT 108 is empty, so
-> every email attempt since September has failed. To fix it, run the command
-> below, paste the app password for the PVE sender account, press Enter, then
-> Ctrl-D:
->
-> ```bash
-> ssh root@wernstrom "pct exec 108 -- sh -c \"tr -d ' \n' > /etc/prometheus/gmail-app-password\""
-> ```
+Alerts are emailed through Gmail. Delivery was confirmed with a test alert on
+2026-12-18.
+
+## Set the Gmail app password
+
+The password must be an app password for the PVE sender account, not its normal
+login password; Google rejects that with `534 Application-specific password
+required`. Run this in zsh and paste it at the prompt. Input is hidden, and
+anything that is not 16 lowercase letters is refused:
+
+```bash
+read -rs "pw?App password: "; pw=${pw//[[:space:]]/}; if [[ $pw =~ '^[a-z]{16}$' ]]; then printf %s "$pw" | ssh root@wernstrom "pct exec 108 -- tee /etc/prometheus/gmail-app-password >/dev/null" && echo " Saved"; else echo " Not an app password, nothing saved"; fi; unset pw
+```
+
+Alertmanager needs no restart. Failed sends show up in
+`alertmanager_notification_requests_failed_total{integration="email"}` on
+port 9093.
 
 ## Pipeline
 
