@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-20 | Added rss2email to CT 106, emailing new feed posts from `bot@knowles.xyz`. Chose it over feed2imap-go, which files posts into IMAP folders instead of sending email, and skx/rss2email, which is archived |
 | 2026-12-20 | Moved Frigate's video cache into memory. It had been writing about 360 GB a day to nvmepool, most of that SSD's wear |
 | 2026-12-18 | Made Grafana the place to view and silence alerts, after briefly trying Karma. Removed Ollama from CT 106 (no models, unused), freeing 3 GB |
 | 2026-12-18 | Replaced the UPS battery. Added `ups-guard` for clean shutdowns and UPS alerts |

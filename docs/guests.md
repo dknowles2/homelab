@@ -30,6 +30,7 @@ boot. Every root disk lives on `nvmepool`.
   | rtl-433 | SDR receiver for 433 MHz sensors |
   | nut-upsd | Serves UPS status on port 3493 (see [Power and UPS](power.md)) |
   | gdrive_sync | Google Drive sync |
+  | rss2email | Emails new posts from RSS feeds (see [rss2email](#rss2email)) |
 
 ### Image cleanup
 
@@ -69,6 +70,46 @@ ssh root@wernstrom "pct exec 106 -- frigate-image-prune --dry-run"
 - Cameras at 5 fps: front-porch, backyard, back_yard_right, driveway,
   basement, garage. doorbell is disabled; haunted_house_a and haunted_house_b
   report 0 fps.
+
+### rss2email
+
+Checks RSS feeds every 30 minutes and emails each new post to David's Gmail,
+from `bot@knowles.xyz`. It runs Debian's `rss2email` package.
+
+- Portainer stack `rss2email`. The image is stock `debian:trixie-slim`, and
+  `/opt/rss2email/run.sh` installs the package when the container is created.
+  Watchtower recreates the container when Debian updates the image, which
+  also updates rss2email.
+- Feeds and mail settings: `/opt/rss2email/data/rss2email.cfg`. It holds the
+  app password; treat the file as a secret. `rss2email.json` beside it records
+  which posts have been sent.
+- Mail goes through `smtp.gmail.com:587`, logging in as `bot@knowles.xyz`, a
+  separate Workspace user with an app password.
+- The Home Assistant contributors blog feed has only summaries, so
+  `/opt/rss2email/hooks/full_article.py` fetches each post's page and puts
+  the article in the email. If the page layout changes, the email falls back to
+  the summary and the log shows a `WARNING`.
+
+To edit the feeds:
+
+```bash
+ssh -t root@wernstrom pct exec 106 -- nano /opt/rss2email/data/rss2email.cfg
+```
+
+Each feed is a `[feed.<name>]` section with a `url =` line. Changes apply at
+the next check, without a restart. A new feed emails every post it already
+lists, so mark those as sent before the next check. Give the feed's name
+(the part after `feed.`), or this also skips unsent posts from other feeds:
+
+```bash
+ssh root@wernstrom pct exec 106 -- docker exec -e PYTHONPATH=/hooks rss2email r2e -c /data/rss2email.cfg -d /data/rss2email.json run --no-send <name>
+```
+
+`r2e` exits successfully even when a send fails, so check the log for `ERROR`
+lines. A post that fails is retried at the next check. Gmail refused the first
+logins with `534 5.7.9 Please log in with your web browser`; turning off the
+login challenge for `bot` in the Workspace admin console (the user's Security
+section, for 10 minutes) fixed it.
 
 ## CT 107 samba
 
