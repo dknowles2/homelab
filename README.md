@@ -54,11 +54,11 @@ commands through `/bin/sh -s`, because csh mangles quoting.
 | [wernstrom](docs/wernstrom.md) | Host hardware, kernel pin, Coral driver, cluster, host customizations |
 | [Guests](docs/guests.md) | Every VM and container: purpose, resources, mounts, configuration |
 | [Storage](docs/storage.md) | ZFS pools, disks and their health, Frigate tiering |
-| [Backups](docs/backups.md) | vzdump, sanoid/syncoid, host config backup, gaps |
+| [Backups](docs/backups.md) | vzdump, sanoid/syncoid, host config backup, off-site to BorgBase, gaps |
 | [Monitoring](docs/monitoring.md) | VictoriaMetrics, exporters, Grafana dashboards, OPNsense pf metrics |
 | [Power and UPS](docs/power.md) | UPS monitoring and the automatic clean shutdown |
 | [Alerting](docs/alerting.md) | vmalert rules, Alertmanager routing, email delivery |
-| [Runbooks](docs/runbooks.md) | Updates, kernel trials, restores, host rebuild, adding backups |
+| [Runbooks](docs/runbooks.md) | Updates, kernel trials, restores (local and off-site), host rebuild, adding backups |
 | [History and lessons](docs/history.md) | Incidents, regressions, decisions |
 | [Open items](docs/open-items.md) | Known gaps and pending work |
 

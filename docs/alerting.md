@@ -82,6 +82,7 @@ CT 108 set that link:
 | backups | ReplicaStale | a replica is over 3 h behind | warning |
 | backups | VzdumpStale | no vzdump archive for 8 days | warning |
 | backups | HostConfigBackupStale | host backup over 30 h old | warning |
+| backups | OffsiteBackupStale | no successful off-site backup for 36 h | warning |
 | backups | BackupMetricsMissing | backup exporter silent for 30 min | warning |
 | frigate | CoralInferenceSlow | inference over 50 ms for 10 min | critical |
 | frigate | CameraDown | a camera at 0 fps, unless it has been dark all week | warning |
