@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-20 | Moved Frigate's video cache into memory. It had been writing about 360 GB a day to nvmepool, most of that SSD's wear |
 | 2026-12-18 | Made Grafana the place to view and silence alerts, after briefly trying Karma. Removed Ollama from CT 106 (no models, unused), freeing 3 GB |
 | 2026-12-18 | Replaced the UPS battery. Added `ups-guard` for clean shutdowns and UPS alerts |
 | 2026-12-18 | CT 106's root disk reached 88% because of old Frigate images. Removed six, which brought it to 46%, and added the weekly `frigate-image-prune` job |

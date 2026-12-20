@@ -25,12 +25,14 @@ touches the ARC.
 | sdc HGST 10 TB | 66,854 h (7.6 yr) | 0 | Mirror half |
 | sda Toshiba 10 TB | 64,677 h (7.4 yr) | 0 | Mirror half. 23,641 ATA errors in its log, all from one burst on 2026-08-27 before it was installed; not growing |
 | sdb WD 16 TB | 29,248 h (3.3 yr) | 0 | Write-only Frigate tier |
-| nvme2 Intel 660p | — | 44% of rated endurance used, 117 TB written | Heaviest wear; was 28% in September |
+| nvme2 Intel 660p | — | 52% of rated endurance used, 130 TB written (2026-12-20) | Heaviest wear: 28% in September, 44% on 2026-11-21. Writes fell from about 460 to 130 GB a day when Frigate's cache moved to memory |
 | nvme0 SN850X | — | 1%, 33 TB written | |
 | nvme1 boot module | — | 0% | |
 
 ## Frigate tiering
 
+- Frigate's video cache is held in memory, not on nvmepool. See
+  [Guests](guests.md#frigate).
 - `/mnt/frigate` is a mergerfs union of `/mnt/frigate-ssd/media` and
   `/mnt/frigate-hdd/media` with `category.create=ff`, `minfreespace=100G` and
   `moveonenospc=true`. New files land on the SSD.
