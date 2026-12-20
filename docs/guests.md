@@ -51,6 +51,18 @@ ssh root@wernstrom "pct exec 106 -- frigate-image-prune --dry-run"
 - Config: `/frigate/config/config.yml`. It holds an API key; treat the file as
   a secret.
 - Detector: Coral via `edgetpu`, model from Frigate+.
+- Video cache: `/tmp/cache` is a 1 GB tmpfs, set in the Portainer stack. It
+  normally uses under 100 MB, counted against CT 106's 8 GiB. Without it,
+  Frigate writes about 360 GB a day to nvmepool:
+
+  ```yaml
+  volumes:
+    - type: tmpfs
+      target: /tmp/cache
+      tmpfs:
+        size: 1000000000
+  ```
+
 - Retention: 30 days for continuous, motion, alert and detection recordings.
 - Semantic search (small) and face recognition (large) are on. LPR, audio
   transcription and bird classification are off.
