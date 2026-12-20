@@ -27,6 +27,41 @@
 - **If nvmepool is lost but tank survives:** `zfs send` the replica from
   `tank/backup/<disk>` back to a new pool. It is up to about 1 h 15 min behind.
 
+## Restore from BorgBase
+
+Needs the BorgBase login (with its second factor), and the passphrase and
+repository key from 1Password. The repository URL is in the BorgBase control
+panel and in `/etc/borgmatic.d/*.yaml`. Any machine with Borg 1.4 works; it
+does not have to be wernstrom.
+
+1. `export BORG_REPO=<repository URL>`, then `read -rs BORG_PASSPHRASE; export
+   BORG_PASSPHRASE` so the passphrase stays out of shell history. On
+   a machine other than wernstrom, add an SSH key to the repository in BorgBase
+   first, and `borg key import $BORG_REPO <key file>` if the repository's own
+   copy of the key is damaged.
+2. `borg list` to pick an archive (`wernstrom-files-*` or `wernstrom-disks-*`).
+3. Files: `borg extract ::wernstrom-files-<time> mnt/offsite/ct107/etc` (paths
+   have no leading slash). Container files keep their shifted owners
+   (100000 and up), so restore them into a container's disk as root.
+4. A VM disk: `borg extract --stdout ::wernstrom-disks-<time>
+   mnt/offsite/vm101.img > vm-101.raw`, then attach it with
+   `qm importdisk <vmid> vm-101.raw <storage>`.
+5. Restore the host configuration from the newest
+   `tank/pve-backups/host/wernstrom-*.tar.zst` in the files archive, then
+   follow [Rebuild the host](#rebuild-the-host-boot-module-dies).
+
+## Add something to the off-site backup
+
+- A folder: add it to `source_directories` in `/etc/borgmatic.d/1-files.yaml`.
+  Check it for named pipes first (`find <dir> -type p`); they are fine in this
+  set, which has `read_special` off.
+- A container or VM disk: add it to `CT_ITEMS` or `VM_ITEMS` in
+  `/usr/local/sbin/offsite-snapshots`, then add `/mnt/offsite/<name>` to
+  `1-files.yaml` (containers) or `/mnt/offsite/<name>.img` to `2-disks.yaml`
+  (VMs). The disk must have a replica on tank with daily snapshots.
+- Then `borgmatic --config /etc/borgmatic.d config validate`, and run
+  `systemctl start offsite-backup.service` to send it now.
+
 ## Rebuild the host (boot module dies)
 
 1. Install PVE from the ISO on a new boot device.

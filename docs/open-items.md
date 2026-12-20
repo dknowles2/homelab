@@ -11,8 +11,14 @@ As of 2026-12-20.
 - [ ] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
 - [ ] Set up an external dead-man's switch for the Watchdog alert (for example
       healthchecks.io), so a dead CT 108 or host still pages
-- [ ] Copy backups off-site: the host config archive first (~650 KB/day), then
-      the vzdump archives
+- [x] Copy backups off-site (done 2026-12-20: nightly to BorgBase, see
+      [Backups](backups.md#off-site-borgbase))
+- [ ] Confirm BorgBase compaction is scheduled monthly; without it pruned
+      archives are never freed
+- [ ] Do one full off-site restore drill, for example VM 100's disk into a
+      scratch VM
+- [ ] Find out why the Duplicati backup on tank has had no new files since
+      2026-08-12
 - [ ] Restore admin SSH access to calculon (it refused the key on
       2026-12-18), then reverify [Network](network.md)
 - [ ] Untick the pf input in OPNsense Services → Telegraf → Input

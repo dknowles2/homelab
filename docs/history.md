@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-20 | Started nightly encrypted off-site backups to BorgBase with Borg and borgmatic: 182 GB on the first run. Chose BorgBase over Backblaze B2 for per-key append-only access and its own missed-backup emails, and Borg over restic because restic's append-only mode on BorgBase blocks all pruning. Left out Home Assistant, photos, music, Time Machine and Frigate recordings |
 | 2026-12-20 | Added rss2email to CT 106, emailing new feed posts from `bot@knowles.xyz`. Chose it over feed2imap-go, which files posts into IMAP folders instead of sending email, and skx/rss2email, which is archived |
 | 2026-12-20 | Moved Frigate's video cache into memory. It had been writing about 360 GB a day to nvmepool, most of that SSD's wear |
 | 2026-12-18 | Made Grafana the place to view and silence alerts, after briefly trying Karma. Removed Ollama from CT 106 (no models, unused), freeing 3 GB |
@@ -27,6 +28,10 @@ Newest first.
 | 2026-05 | Unexplained crashes on a newer kernel, possibly related to GPU passthrough to a VM (no longer used). Logs lost |
 
 ## Lessons
+
+- **Borg's `read_special` hangs on named pipes.** It is needed to read VM
+  disks as files, but it also opens pipes and waits forever. Docker image
+  layers contain them. Keep it in a set that holds only block devices.
 
 - **Measure before calling something a performance problem.** Swap used and
   load average are state, not cost. Check PSI (`/proc/pressure/*`) and

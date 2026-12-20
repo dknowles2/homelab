@@ -46,7 +46,10 @@ Cluster `homelab`:
 | --- | --- |
 | `/usr/local/sbin/frigate-tier-down` + `.timer` (hourly) | Moves Frigate media older than 24 h from SSD to HDD (see [Storage](storage.md)) |
 | `/usr/local/sbin/pve-cgroup-metrics` + `.timer` (30 s) | Per-guest and per-container cgroup memory, CPU, PSI and swap metrics for node_exporter |
-| `/usr/local/sbin/backup-metrics` + `.timer` (5 min) | Exports newest snapshot, replica, vzdump and host-backup timestamps |
+| `/usr/local/sbin/backup-metrics` + `.timer` (5 min) | Exports newest snapshot, replica, vzdump, host-backup and off-site timestamps |
+| `offsite-backup.service` + `.timer` (daily 04:00), `/etc/borgmatic.d/` | Off-site backup to BorgBase (see [Backups](backups.md#off-site-borgbase)) |
+| `/usr/local/sbin/offsite-snapshots` | Mounts snapshots and clones VM disks for the off-site backup |
+| `borgmatic.timer` masked | Debian's timer; replaced by `offsite-backup.timer` |
 | `/usr/local/sbin/pve-host-backup` + `.timer` (daily 03:00) | Host configuration archive (see [Backups](backups.md)) |
 | `/usr/local/sbin/ups-guard` + `.service` | Clean shutdown on low UPS battery, and UPS metrics (see [Power and UPS](power.md)) |
 | `/etc/cron.d/syncoid` | Six replication jobs every 15 min |
