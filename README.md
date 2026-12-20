@@ -67,6 +67,7 @@ commands through `/bin/sh -s`, because csh mangles quoting.
 No credentials live in this repository. Secrets stay on the hosts:
 
 - Gmail app password for alert email: `/etc/prometheus/gmail-app-password` in CT 108
+- Gmail app password for `bot@knowles.xyz` (rss2email): `/opt/rss2email/data/rss2email.cfg` in CT 106
 - Cloudflare tunnel token: the `cloudflare-tunnel` container's environment in CT 106
 - Frigate's Gemini API key: `/frigate/config/config.yml` in CT 106
 - NPM DNS-challenge credentials: `/etc/letsencrypt/credentials/` inside the NPM container
