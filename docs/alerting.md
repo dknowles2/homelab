@@ -22,7 +22,7 @@ port 9093.
 
 ```mermaid
 flowchart LR
-    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>31 rules, every 1 min"]
+    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>32 rules, every 1 min"]
     vmalert --> am["Alertmanager<br/>group, inhibit, repeat"]
     am --> gmail["Gmail SMTP<br/>smtp.gmail.com:587"]
     am -- "Watchdog, every 5 min" --> hc["healthchecks.io<br/>emails if pings stop"]
@@ -35,7 +35,9 @@ flowchart LR
 - Routing: `/etc/prometheus/alertmanager.yml`. Alerts are grouped by alert
   name and instance and repeat every 12 h; a resolved alert also sends a mail.
   The sender is the same Gmail account PVE uses. UpsOnBattery and
-  UpsShuttingDown skip the 30 s grouping delay.
+  UpsShuttingDown skip the 30 s grouping delay. HostUpdatesPending is a
+  reminder, so it repeats every 3 days instead (Alertmanager keeps its sent
+  log for 5 days, so longer repeats aren't reliable).
 
 ## Outside check (healthchecks.io)
 
@@ -91,6 +93,7 @@ CT 108 set that link:
 | host | GuestSwapFail | a guest hit its swap limit | warning |
 | host | FilesystemAlmostFull | a filesystem over 85% for 30 min | warning |
 | host | FilesystemFillingUp | projected full within 14 days and over 50% used | warning |
+| host | HostUpdatesPending | wernstrom not fully up to date at any point in 14 days | warning |
 | storage | ZpoolNotOnline | a pool leaves ONLINE | critical |
 | storage | DiskSmartUnhealthy | SMART overall health fails | critical |
 | storage | DiskBadSectors | any reallocated, pending or uncorrectable sector | warning |
