@@ -9,8 +9,9 @@ As of 2026-12-20.
 - [ ] Unplug the UPS for about 20 seconds to test `ups-guard` for real (see
       [Power and UPS](power.md))
 - [ ] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
-- [ ] Set up an external dead-man's switch for the Watchdog alert (for example
-      healthchecks.io), so a dead CT 108 or host still pages
+- [x] Set up an external dead-man's switch for the Watchdog alert (done
+      2026-12-20 with healthchecks.io, see
+      [Alerting](alerting.md#outside-check-healthchecksio))
 - [x] Copy backups off-site (done 2026-12-20: nightly to BorgBase, see
       [Backups](backups.md#off-site-borgbase))
 - [ ] Confirm BorgBase compaction is scheduled monthly; without it pruned

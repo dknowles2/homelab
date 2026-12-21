@@ -22,9 +22,10 @@ port 9093.
 
 ```mermaid
 flowchart LR
-    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>30 rules, every 1 min"]
+    vm[(VictoriaMetrics)] --> vmalert["vmalert<br/>31 rules, every 1 min"]
     vmalert --> am["Alertmanager<br/>group, inhibit, repeat"]
     am --> gmail["Gmail SMTP<br/>smtp.gmail.com:587"]
+    am -- "Watchdog, every 5 min" --> hc["healthchecks.io<br/>emails if pings stop"]
     vmalert -. alert state .-> vm
     ups["ups-guard on wernstrom"] --> am
 ```
@@ -35,6 +36,25 @@ flowchart LR
   name and instance and repeat every 12 h; a resolved alert also sends a mail.
   The sender is the same Gmail account PVE uses. UpsOnBattery and
   UpsShuttingDown skip the 30 s grouping delay.
+
+## Outside check (healthchecks.io)
+
+Everything above runs inside the house, so it can't report its own death. The
+always-firing Watchdog alert closes that gap: Alertmanager's `watchdog`
+receiver posts it to a healthchecks.io check (`homelab-watchdog`, period
+5 min, grace 10 min), and healthchecks.io emails if the pings stop for about
+15 minutes. That covers a dead CT 108 or wernstrom, a lost internet
+connection, and a broken mail path.
+
+- The ping URL is a secret (anyone with it can fake pings). It is in
+  `/etc/prometheus/healthchecks-watchdog-url` on CT 108, `root:prometheus`
+  0640, read through `url_file`.
+- The Watchdog route uses `group_interval: 1m` and `repeat_interval: 4m`.
+  Alertmanager only checks for repeats on a group tick, so 5m and 5m gave a
+  ping every 10 minutes.
+- Check delivery with
+  `alertmanager_notifications_total{integration="webhook"}` and its
+  `_failed_total` on port 9093.
 
 ## Viewing and silencing alerts
 
@@ -90,7 +110,7 @@ CT 108 set that link:
 | ups | UpsLowBattery | battery still low after 15 min | warning |
 | ups | UpsNotResponding | UPS status unreadable for 10 min | warning |
 | ups | UpsGuardStopped | ups-guard stopped or in dry-run mode | critical |
-| meta | Watchdog | always firing; heartbeat for a dead-man's switch | none |
+| meta | Watchdog | always firing; heartbeat to healthchecks.io | none |
 
 `ups-guard` sends two more critical alerts directly, without a rule:
 UpsOnBattery and UpsShuttingDown (see [Power and UPS](power.md)).

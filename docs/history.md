@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-20 | Added an outside check: the Watchdog alert pings healthchecks.io every 5 minutes, which emails if the pings stop. Chosen over a Google Cloud alert, which would have needed a public endpoint or a service-account key on the homelab |
 | 2026-12-20 | Started nightly encrypted off-site backups to BorgBase with Borg and borgmatic: 182 GB on the first run. Chose BorgBase over Backblaze B2 for per-key append-only access and its own missed-backup emails, and Borg over restic because restic's append-only mode on BorgBase blocks all pruning. Left out Home Assistant, photos, music, Time Machine and Frigate recordings |
 | 2026-12-20 | Added rss2email to CT 106, emailing new feed posts from `bot@knowles.xyz`. Chose it over feed2imap-go, which files posts into IMAP folders instead of sending email, and skx/rss2email, which is archived |
 | 2026-12-20 | Moved Frigate's video cache into memory. It had been writing about 360 GB a day to nvmepool, most of that SSD's wear |
@@ -28,6 +29,11 @@ Newest first.
 | 2026-05 | Unexplained crashes on a newer kernel, possibly related to GPU passthrough to a VM (no longer used). Logs lost |
 
 ## Lessons
+
+- **Alertmanager repeats only on a group tick.** With `group_interval` and
+  `repeat_interval` both 5m, the first tick lands a moment early and the
+  repeat waits for the next one: every 10 minutes, not 5. Set the repeat
+  shorter than the period you want.
 
 - **Borg's `read_special` hangs on named pipes.** It is needed to read VM
   disks as files, but it also opens pipes and waits forever. Docker image
