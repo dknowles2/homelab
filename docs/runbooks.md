@@ -2,6 +2,11 @@
 
 ## Update packages
 
+unattended-upgrades installs Debian packages nightly. Proxmox and Tailscale
+packages are left to this manual step, because a plain `apt upgrade` holds
+back packages that need new dependencies and can leave Proxmox half-updated.
+The HostUpdatesPending alert emails if they wait more than 14 days.
+
 1. On wernstrom: `apt update && apt dist-upgrade`. New kernels install, but the
    pin keeps 6.17.13-21 booting.
 2. Confirm DKMS built gasket for every kernel: `dkms status gasket`.
