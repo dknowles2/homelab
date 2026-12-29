@@ -53,6 +53,7 @@ commands through `/bin/sh -s`, because csh mangles quoting.
 | [Network](docs/network.md) | Router, VLANs, DNS, DHCP, port forwards, Cloudflare, reverse proxy |
 | [wernstrom](docs/wernstrom.md) | Host hardware, kernel pin, Coral driver, cluster, host customizations |
 | [Guests](docs/guests.md) | Every VM and container: purpose, resources, mounts, configuration |
+| [Kiosks](docs/kiosks.md) | Home Assistant displays: devices, the slimmed-down StarViews, ADB over Wi-Fi |
 | [Storage](docs/storage.md) | ZFS pools, disks and their health, Frigate tiering |
 | [Backups](docs/backups.md) | vzdump, sanoid/syncoid, host config backup, off-site to BorgBase, gaps |
 | [Monitoring](docs/monitoring.md) | VictoriaMetrics, exporters, Grafana dashboards, OPNsense pf metrics |
