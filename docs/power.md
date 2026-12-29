@@ -25,9 +25,11 @@ Only while the UPS is on battery, and when any of these is true:
 - it reports a low battery twice in a row
 - after 30 seconds, the estimated runtime is 5 minutes or less
 
-That is early on purpose. A full shutdown can take about 3 min 15 s, because
-VM 100 (unifi) sometimes ignores its shutdown request until Proxmox's 3 minute
-limit.
+That is early on purpose. A full shutdown took about 3 min 15 s on 2026-12-20,
+because VM 100 (unifi) was short of memory and ran into Proxmox's 3 minute
+limit. With more memory, VM 100 shut down in 26 seconds the same day. A full
+shutdown of wernstrom has not been timed since. If a guest hangs, it can still
+take over 3 minutes.
 
 Losing contact with the UPS on mains power sends an alert but never shuts
 anything down. If contact is lost while on battery, the 90 seconds keep

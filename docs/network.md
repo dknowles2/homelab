@@ -3,17 +3,20 @@
 No service is reachable from the internet by port forward. Public hostnames go
 through Cloudflare tunnels with Cloudflare Access in front.
 
-The VLANs below were read from the router on 2026-12-18. The other router
-details were last verified on 2026-09-25: SSH to calculon failed on 2026-11-21,
-and on 2026-12-18 it refused the admin key.
+The router and VLAN details below were checked on calculon on 2026-12-29.
 
 ## Router: calculon (192.168.1.1)
 
 - WAN is `re1`, on Verizon FiOS.
 - All VLANs are tagged on `re0`. See [VLANs](#vlans).
 - DHCP: ISC dhcpd on every VLAN except Cameras.
-- DNS: ctrld listens on :53 and forwards to Unbound on :5555. Local names live
-  under `i.knowles.xyz`.
+- DNS: Unbound listens on :53 and forwards to NextDNS over TLS. A domain that
+  NextDNS blocks comes back as `SERVFAIL`; allow it in NextDNS, not in OPNsense.
+  Local names live under `i.knowles.xyz`.
+- Unbound does not listen on IOT. DHCP there gives out `8.8.8.8` first, then
+  `192.168.3.1`, which does not answer DNS.
+- Admin access: `ssh root@192.168.1.1` with a key. See
+  [Run commands on OPNsense](runbooks.md#run-commands-on-opnsense).
 - Remaining WAN port forwards: UDP 45000–65535 to two Nintendo Switch consoles.
 - calculon and wernstrom are both on Tailscale.
 

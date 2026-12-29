@@ -5,9 +5,9 @@ boot. Every root disk lives on `nvmepool`.
 
 | ID | Name | Type | Purpose | IP | vCPU | RAM | Root disk |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 | unifi | VM | UniFi network controller | 192.168.9.2 (VLAN 99) | 2 | 2 GiB (balloon 1 GiB) | 32 GB |
-| 101 | elzar | VM | General-purpose Linux VM; heaviest disk writer (~67 GB/day) | 192.168.1.24 | 4 | 6 GiB | 60 GB |
-| 105 | haos | VM | Home Assistant OS | 192.168.1.11 | 2 | 4 GiB | 50 GB |
+| 100 | unifi | VM | UniFi network controller | 192.168.9.2 (VLAN 99) | 2 | 4 GiB | 32 GB |
+| 101 | elzar | VM | General-purpose Linux VM; heaviest disk writer (~67 GB/day) | 192.168.1.24 | 8 | 6 GiB | 60 GB |
+| 105 | haos | VM | Home Assistant OS | 192.168.1.11 | 4 | 4 GiB | 50 GB |
 | 106 | docker | LXC, unprivileged | Docker host for Frigate and other containers | 192.168.1.4 (DHCP) | 10 | 8 GiB, no swap | 36 GB |
 | 107 | samba | LXC, unprivileged | SMB shares: backups, Time Machine, Duplicati, scans | 192.168.1.3 (static) | 2 | 1 GiB | 8 GB |
 | 108 | metrics | LXC, unprivileged | VictoriaMetrics, vmagent, vmalert, Alertmanager, Grafana | 192.168.1.240 (DHCP) | 2 | 2 GiB | 32 GB |
@@ -27,7 +27,7 @@ boot. Every root disk lives on `nvmepool`.
   | portainer (EE) + portainer_agent | Docker management UI |
   | cloudflare-tunnel | Cloudflare tunnel connector |
   | watchtower | Automatic image updates |
-  | rtl-433 | SDR receiver for 433 MHz sensors |
+  | rtl-433 | SDR receiver for 433 MHz sensors. Stopped: the receiver moved to the Raspberry Pi flamo (192.168.1.125) on 2026-12-29. Kept here as the way back |
   | nut-upsd | Serves UPS status on port 3493 (see [Power and UPS](power.md)) |
   | gdrive_sync | Google Drive sync |
   | rss2email | Emails new posts from RSS feeds (see [rss2email](#rss2email)) |
@@ -127,6 +127,6 @@ It took 192.168.1.3 from the decommissioned host leela on 2026-09-03.
 ## VMs
 
 - **elzar** and **haos** run qemu-guest-agent and are also Tailscale nodes.
-- **haos** has the USB device on host port `1-1` passed through.
 - **unifi** uses public resolvers (`1.1.1.1`, `8.8.8.8`) rather than the
-  router.
+  router. Keep it at 4 GiB with ballooning off. With 2 GiB it ran short of
+  memory and took over 3 minutes to shut down.
