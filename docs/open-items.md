@@ -1,6 +1,6 @@
 # Open items
 
-As of 2026-12-20.
+As of 2026-12-20, except where an item says otherwise.
 
 - [x] Put the Gmail app password in CT 108 so alerts are delivered (done
       2026-12-18, see [Alerting](alerting.md))
@@ -32,4 +32,9 @@ As of 2026-12-20.
       used on 2026-12-20. Check that wear has slowed from about 8% a month now
       that Frigate's cache is in memory
 - [ ] Plan replacements for the 7+ year old tank disks
+- [ ] Check how close you have to be for the StarView kiosks' proximity
+      sensors to wake them (added 2026-12-29, see
+      [Kiosks](kiosks.md#camera))
+- [ ] Reserve 192.168.1.71 and 192.168.1.19 for the StarView kiosks in DHCP, if
+      they are not already (added 2026-12-29)
 - [ ] Optional: scrape Home Assistant into VictoriaMetrics

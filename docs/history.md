@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-29 | Slimmed down the primary bathroom and office kiosks: disabled 38 packages including Google Play services, plus Spotify in the office, and turned their cameras off. Made ADB over Wi-Fi permanent on both. Did a similar cleanup on the Echo Show 5. See [Kiosks](kiosks.md) |
 | 2026-12-20 | Added the HostUpdatesPending alert, which emails every 3 days once wernstrom has gone 14 days without being fully up to date. unattended-upgrades only covers Debian packages, so Proxmox and Tailscale updates had no reminder. It uses the apt metrics already exported by Debian's node-exporter collectors |
 | 2026-12-20 | Added an outside check: the Watchdog alert pings healthchecks.io every 5 minutes, which emails if the pings stop. Chosen over a Google Cloud alert, which would have needed a public endpoint or a service-account key on the homelab |
 | 2026-12-20 | Started nightly encrypted off-site backups to BorgBase with Borg and borgmatic: 182 GB on the first run. Chose BorgBase over Backblaze B2 for per-key append-only access and its own missed-backup emails, and Borg over restic because restic's append-only mode on BorgBase blocks all pruning. Left out Home Assistant, photos, music, Time Machine and Frigate recordings |
