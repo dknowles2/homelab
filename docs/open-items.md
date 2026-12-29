@@ -8,7 +8,11 @@ As of 2026-12-20, except where an item says otherwise.
       2026-12-20, and swap use is zero; the cause was not found)
 - [ ] Unplug the UPS for about 20 seconds to test `ups-guard` for real (see
       [Power and UPS](power.md))
-- [ ] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
+- [x] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
+      (done 2026-12-20: it was short of memory. It now has 4 GiB and shut down
+      in 26 seconds)
+- [ ] Time a full wernstrom shutdown at the next reboot, now that VM 100 is
+      fixed (see [Power and UPS](power.md#when-it-shuts-down))
 - [x] Set up an external dead-man's switch for the Watchdog alert (done
       2026-12-20 with healthchecks.io, see
       [Alerting](alerting.md#outside-check-healthchecksio))
@@ -20,8 +24,8 @@ As of 2026-12-20, except where an item says otherwise.
       scratch VM
 - [ ] Find out why the Duplicati backup on tank has had no new files since
       2026-08-12
-- [ ] Restore admin SSH access to calculon (it refused the key on
-      2026-12-18), then reverify [Network](network.md)
+- [x] Restore admin SSH access to calculon (done 2026-12-20), then reverify
+      the router details in [Network](network.md) (done 2026-12-29)
 - [ ] Untick the pf input in OPNsense Services → Telegraf → Input
 - [ ] Remove `two_node: 1` from corosync the next time farnsworth is on, and
       bump `config_version` to 7
