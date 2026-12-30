@@ -41,4 +41,8 @@ As of 2026-12-20, except where an item says otherwise.
       [Kiosks](kiosks.md#camera))
 - [ ] Reserve 192.168.1.71 and 192.168.1.19 for the StarView kiosks in DHCP, if
       they are not already (added 2026-12-29)
+- [ ] Get genmon working again, then add the generator alerts (added
+      2026-12-29, see [Home Assistant](home-assistant.md#generator))
+- [ ] Confirm the door chime's volume fix is installed on the device (added
+      2026-12-29, see [Home Assistant](home-assistant.md#esphome))
 - [ ] Optional: scrape Home Assistant into VictoriaMetrics

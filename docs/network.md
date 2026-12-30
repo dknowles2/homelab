@@ -67,7 +67,8 @@ OPNsense uses different names in different places:
 | docker.knowles.xyz | Cloudflare tunnel in CT 106 | Portainer |
 | grafana.knowles.xyz | Cloudflare tunnel in CT 106 | Grafana, 192.168.1.240:3000 |
 | proxmox.knowles.xyz | Cloudflare tunnel in CT 106 | wernstrom :8006 |
-| genmon.knowles.xyz | a second tunnel, not managed from CT 106 | generator monitor 192.168.3.71 |
+| casa.knowles.xyz | Cloudflare tunnel in the Cloudflared app on haos | [Home Assistant](home-assistant.md) |
+| genmon.knowles.xyz | another tunnel, not managed from CT 106 | generator monitor 192.168.3.71 |
 
 The CT 106 tunnel runs as the `cloudflare-tunnel` container with host
 networking and a token. Every public host requires a Cloudflare Access login.
@@ -83,7 +84,7 @@ Nginx Proxy Manager runs in CT 106 (192.168.1.4, admin UI on :81).
 
 | Hostname | Backend |
 | --- | --- |
-| casa.knowles.xyz | Home Assistant 192.168.1.11:8123 |
+| casa.knowles.xyz, homeassistant.i.knowles.xyz | Home Assistant 192.168.1.11:8123 |
 | proxmox.knowles.xyz, proxmox.i.knowles.xyz | wernstrom :8006 |
 | frigate.knowles.xyz | 192.168.1.4:5000 |
 | go2rtc.i.knowles.xyz | 192.168.1.4:1984 |

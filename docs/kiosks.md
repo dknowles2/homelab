@@ -4,8 +4,8 @@ Four displays around the house show Home Assistant dashboards. All run
 [Kiosk Satellite](https://kiosksatellite.com/docs/), which shows the dashboard
 and adds the device to Home Assistant through the ESPHome integration.
 
-Facts are as of 2026-12-29. Dashboards and automations live in Home Assistant,
-not here.
+Facts are as of 2026-12-29. Dashboards and automations live in
+[Home Assistant](home-assistant.md), not here.
 
 | Room | Device | Android | Address | Camera |
 | --- | --- | --- | --- | --- |

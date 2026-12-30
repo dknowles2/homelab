@@ -7,6 +7,7 @@ Newest first.
 | Date | Event |
 | --- | --- |
 | 2026-12-29 | Slimmed down the primary bathroom and office kiosks: disabled 38 packages including Google Play services, plus Spotify in the office, and turned their cameras off. Made ADB over Wi-Fi permanent on both. Did a similar cleanup on the Echo Show 5. See [Kiosks](kiosks.md) |
+| 2026-12-29 | Moved the 433 MHz receiver from CT 106 to the Raspberry Pi flamo. See [Home Assistant](home-assistant.md#433-mhz-sensors) |
 | 2026-12-20 | Raised VM 100 (unifi) from 2 GiB to 4 GiB and turned ballooning off. It was short of memory and had held up a wernstrom shutdown for 3 minutes |
 | 2026-12-20 | Added the HostUpdatesPending alert, which emails every 3 days once wernstrom has gone 14 days without being fully up to date. unattended-upgrades only covers Debian packages, so Proxmox and Tailscale updates had no reminder. It uses the apt metrics already exported by Debian's node-exporter collectors |
 | 2026-12-20 | Added an outside check: the Watchdog alert pings healthchecks.io every 5 minutes, which emails if the pings stop. Chosen over a Google Cloud alert, which would have needed a public endpoint or a service-account key on the homelab |
