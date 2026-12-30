@@ -7,7 +7,7 @@ boot. Every root disk lives on `nvmepool`.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 100 | unifi | VM | UniFi network controller | 192.168.9.2 (VLAN 99) | 2 | 4 GiB | 32 GB |
 | 101 | elzar | VM | General-purpose Linux VM; heaviest disk writer (~67 GB/day) | 192.168.1.24 | 8 | 6 GiB | 60 GB |
-| 105 | haos | VM | Home Assistant OS | 192.168.1.11 | 4 | 4 GiB | 50 GB |
+| 105 | haos | VM | Home Assistant OS (see [Home Assistant](home-assistant.md)) | 192.168.1.11 | 4 | 4 GiB | 50 GB |
 | 106 | docker | LXC, unprivileged | Docker host for Frigate and other containers | 192.168.1.4 (DHCP) | 10 | 8 GiB, no swap | 36 GB |
 | 107 | samba | LXC, unprivileged | SMB shares: backups, Time Machine, Duplicati, scans | 192.168.1.3 (static) | 2 | 1 GiB | 8 GB |
 | 108 | metrics | LXC, unprivileged | VictoriaMetrics, vmagent, vmalert, Alertmanager, Grafana | 192.168.1.240 (DHCP) | 2 | 2 GiB | 32 GB |
@@ -27,7 +27,7 @@ boot. Every root disk lives on `nvmepool`.
   | portainer (EE) + portainer_agent | Docker management UI |
   | cloudflare-tunnel | Cloudflare tunnel connector |
   | watchtower | Automatic image updates |
-  | rtl-433 | SDR receiver for 433 MHz sensors. Stopped: the receiver moved to the Raspberry Pi flamo (192.168.1.125) on 2026-12-29. Kept here as the way back |
+  | rtl-433 | SDR receiver for 433 MHz sensors. Stopped: the receiver moved to the Raspberry Pi flamo (192.168.1.125) on 2026-12-29 (see [433 MHz sensors](home-assistant.md#433-mhz-sensors)). Kept here as the way back |
   | nut-upsd | Serves UPS status on port 3493 (see [Power and UPS](power.md)) |
   | gdrive_sync | Google Drive sync |
   | rss2email | Emails new posts from RSS feeds (see [rss2email](#rss2email)) |
