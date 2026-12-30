@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-30 | Moved the generator monitor (Raspberry Pi flexo) from the IOT VLAN to the User VLAN, on a USB Wi-Fi dongle with the built-in Wi-Fi turned off. Reserved 192.168.1.5 (Ethernet) and 192.168.1.6 (Wi-Fi) in DHCP. These are below the .10–.254 pool because the router can give a reserved address inside the pool to another device: flexo had received the addresses reserved for both Nintendo Switches. Also moved genmon.knowles.xyz to the CT 106 Cloudflare tunnel. It had not worked since leela's tunnel went down on 2026-09-03 |
 | 2026-12-29 | Slimmed down the primary bathroom and office kiosks: disabled 38 packages including Google Play services, plus Spotify in the office, and turned their cameras off. Made ADB over Wi-Fi permanent on both. Did a similar cleanup on the Echo Show 5. See [Kiosks](kiosks.md) |
 | 2026-12-29 | Moved the 433 MHz receiver from CT 106 to the Raspberry Pi flamo. See [Home Assistant](home-assistant.md#433-mhz-sensors) |
 | 2026-12-20 | Raised VM 100 (unifi) from 2 GiB to 4 GiB and turned ballooning off. It was short of memory and had held up a wernstrom shutdown for 3 minutes |
