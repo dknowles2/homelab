@@ -68,7 +68,7 @@ OPNsense uses different names in different places:
 | grafana.knowles.xyz | Cloudflare tunnel in CT 106 | Grafana, 192.168.1.240:3000 |
 | proxmox.knowles.xyz | Cloudflare tunnel in CT 106 | wernstrom :8006 |
 | casa.knowles.xyz | Cloudflare tunnel in the Cloudflared app on haos | [Home Assistant](home-assistant.md) |
-| genmon.knowles.xyz | another tunnel, not managed from CT 106 | generator monitor 192.168.3.71 |
+| genmon.knowles.xyz | Cloudflare tunnel in CT 106 | generator monitor flexo, 192.168.1.6:443 |
 
 The CT 106 tunnel runs as the `cloudflare-tunnel` container with host
 networking and a token. Every public host requires a Cloudflare Access login.
@@ -92,7 +92,7 @@ Nginx Proxy Manager runs in CT 106 (192.168.1.4, admin UI on :81).
 | nginx.i.knowles.xyz | NPM admin 192.168.1.4:81 |
 | router.i.knowles.xyz | OPNsense 192.168.1.1:443 |
 | printer.i.knowles.xyz | printer 192.168.1.90:443 |
-| genmon.knowles.xyz | 192.168.3.71:443 |
+| genmon.knowles.xyz | generator monitor flexo, 192.168.1.6:443 |
 
 All NPM certificates use DNS challenges (Cloudflare and Route 53), so nothing
 needs inbound port 80.
