@@ -13,8 +13,13 @@ The router and VLAN details below were checked on calculon on 2026-12-29.
 - DNS: Unbound listens on :53 and forwards to NextDNS over TLS. A domain that
   NextDNS blocks comes back as `SERVFAIL`; allow it in NextDNS, not in OPNsense.
   Local names live under `i.knowles.xyz`.
-- Unbound does not listen on IOT. DHCP there gives out `8.8.8.8` first, then
-  `192.168.3.1`, which does not answer DNS.
+- IOT uses the router for DNS (`192.168.3.1`) since 2026-12-29. Before that,
+  DHCP there gave out `8.8.8.8` first. A device with its own DNS server built in
+  still bypasses the router.
+- Keep "Use System Nameservers" off on Unbound's Query Forwarding page. It sends
+  every lookup to Google in plain text, even though the NextDNS entries stay
+  listed. To see what is really in use, run
+  `unbound-control -c /var/unbound/unbound.conf list_forwards` on calculon.
 - Admin access: `ssh root@192.168.1.1` with a key. See
   [Run commands on OPNsense](runbooks.md#run-commands-on-opnsense).
 - Remaining WAN port forwards: UDP 45000–65535 to two Nintendo Switch consoles.
