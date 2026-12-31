@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Event |
 | --- | --- |
+| 2026-12-31 | Upgraded Frigate from 0.18.4 to 0.19.0-beta1, which runs as uid 1000 instead of root. Changed the owner of 1.57 million media files from wernstrom, because mergerfs refused the change from inside CT 106. The 0.18.4 config, database and stack file are in `/frigate/backup-0.18.4` in CT 106. Going back to 0.18 needs that database. Also added the Nest doorbell as a camera, with a new Google client secret. See [Guests](guests.md#frigate) |
 | 2026-12-30 | Moved the generator monitor (Raspberry Pi flexo) from the IOT VLAN to the User VLAN, on a USB Wi-Fi dongle with the built-in Wi-Fi turned off. Reserved 192.168.1.5 (Ethernet) and 192.168.1.6 (Wi-Fi) in DHCP. These are below the .10–.254 pool because the router can give a reserved address inside the pool to another device: flexo had received the addresses reserved for both Nintendo Switches. Also moved genmon.knowles.xyz to the CT 106 Cloudflare tunnel. It had not worked since leela's tunnel went down on 2026-09-03 |
 | 2026-12-29 | Slimmed down the primary bathroom and office kiosks: disabled 38 packages including Google Play services, plus Spotify in the office, and turned their cameras off. Made ADB over Wi-Fi permanent on both. Did a similar cleanup on the Echo Show 5. See [Kiosks](kiosks.md) |
 | 2026-12-29 | Moved the 433 MHz receiver from CT 106 to the Raspberry Pi flamo. See [Home Assistant](home-assistant.md#433-mhz-sensors) |

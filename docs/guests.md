@@ -15,14 +15,15 @@ boot. Every root disk lives on `nvmepool`.
 ## CT 106 docker
 
 - Devices passed in: `/dev/apex_0` (Coral), `/dev/dri/renderD128` and
-  `/dev/dri/card0` (iGPU for video decode), `/dev/kfd`.
+  `/dev/dri/card0` (iGPU for video decode), `/dev/kfd`. All belong to group 992,
+  except `card0`, which belongs to group 44.
 - Bind mounts: `/mnt/frigate` (the mergerfs union) at both `/mnt/data` and
   `/frigate/data`; `/tank/data/scans` at `/scans`.
 - Docker containers:
 
   | Container | Purpose |
   | --- | --- |
-  | frigate (0.18.4) | NVR with Coral object detection |
+  | frigate (0.19.0-beta1) | NVR with Coral object detection |
   | nginx-proxy-manager | Internal reverse proxy and certificates (ports 80, 81, 443) |
   | portainer (EE) + portainer_agent | Docker management UI |
   | cloudflare-tunnel | Cloudflare tunnel connector |
@@ -52,6 +53,26 @@ ssh root@wernstrom "pct exec 106 -- frigate-image-prune --dry-run"
 - Config: `/frigate/config/config.yml`. It holds an API key; treat the file as
   a secret.
 - Detector: Coral via `edgetpu`, model from Frigate+.
+- User: Frigate runs as uid 1000, not root. `EXTRA_GROUPS: "992,44"` in the
+  Portainer stack gives it access to the Coral and the iGPU.
+- File owner: config and media belong to uid 1000 in CT 106, which is uid 101000
+  on wernstrom. CT 106 cannot change the owner of media files, because mergerfs
+  refuses it. Do that on wernstrom, on `/mnt/frigate-ssd/media` and
+  `/mnt/frigate-hdd/media`.
+- go2rtc: the version in the Frigate image. An executable file named
+  `/frigate/config/go2rtc` would replace it.
+- Doorbell: the Nest doorbell streams through go2rtc. Its Google credentials are
+  in `/frigate/config/secrets.yaml`. Home Assistant uses a different Google
+  client for Nest.
+  - Google ends each session after about 10 minutes, and go2rtc connects again.
+    The stream's clock restarts each time, so the camera uses
+    `preset-rtsp-generic`, which uses the arrival time. With
+    `preset-rtsp-restream`, Frigate lost recordings after a reconnect.
+  - Live view uses a second stream, `doorbell_live`, which passes through FFmpeg
+    without re-encoding the video. The Nest stream does not give its size at the
+    start, so browsers showed the picture too wide.
+- Camera on/off: Frigate remembers a camera that was turned off in its UI. This
+  overrides `enabled` in `config.yml`, also after a restart.
 - Video cache: `/tmp/cache` is a 1 GB tmpfs, set in the Portainer stack. It
   normally uses under 100 MB, counted against CT 106's 8 GiB. Without it,
   Frigate writes about 360 GB a day to nvmepool:

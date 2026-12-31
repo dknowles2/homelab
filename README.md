@@ -73,6 +73,7 @@ No credentials live in this repository. Secrets stay on the hosts:
 - Gmail app password for `bot@knowles.xyz` (rss2email): `/opt/rss2email/data/rss2email.cfg` in CT 106
 - Cloudflare tunnel token: the `cloudflare-tunnel` container's environment in CT 106
 - Frigate's Gemini API key: `/frigate/config/config.yml` in CT 106
+- Frigate's Nest credentials: `/frigate/config/secrets.yaml` in CT 106
 - MQTT password for the 433 MHz receiver: `/opt/rtl_433/docker-compose.yml` on flamo
 - ESPHome keys and passwords: `/config/esphome/secrets.yaml` on haos
 - NPM DNS-challenge credentials: `/etc/letsencrypt/credentials/` inside the NPM container
