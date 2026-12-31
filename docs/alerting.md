@@ -90,7 +90,7 @@ CT 108 set that link:
 | host | SystemdUnitFailed | any unit failed for 5 min (covers tier-down, host backup, sanoid) | warning |
 | host | HostMemoryPressure | memory PSI above 10% for 15 min | warning |
 | host | GuestOomKill | an OOM kill inside a guest | warning |
-| host | GuestSwapFail | a guest hit its swap limit | warning |
+| host | GuestSwapFail | a guest hit its swap limit (the cgroup `max` event) | warning |
 | host | FilesystemAlmostFull | a filesystem over 85% for 30 min | warning |
 | host | FilesystemFillingUp | projected full within 14 days and over 50% used | warning |
 | host | HostUpdatesPending | wernstrom not fully up to date at any point in 14 days | warning |
@@ -120,6 +120,10 @@ UpsOnBattery and UpsShuttingDown (see [Power and UPS](power.md)).
 
 Inhibitions: DiskSmartUnhealthy suppresses DiskBadSectors on the same disk, and
 ScrapePipelineDead suppresses all warnings.
+
+GuestSwapFail watches the `max` swap event, not `fail`. The kernel also counts a
+`fail` when swap has no free 2 MB stretch and it splits a large page to swap it
+out. That is harmless, and it caused false alerts for VM 101 until 2026-12-31.
 
 ## Changing rules
 

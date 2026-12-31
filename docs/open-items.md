@@ -4,8 +4,9 @@ As of 2026-12-20, except where an item says otherwise.
 
 - [x] Put the Gmail app password in CT 108 so alerts are delivered (done
       2026-12-18, see [Alerting](alerting.md))
-- [x] Investigate GuestSwapFail on VM 101 elzar (no longer firing on
-      2026-12-20, and swap use is zero; the cause was not found)
+- [x] Investigate GuestSwapFail on VM 101 elzar (done 2026-12-31:
+      false alerts from a harmless kernel counter, see
+      [Alerting](alerting.md))
 - [ ] Unplug the UPS for about 20 seconds to test `ups-guard` for real (see
       [Power and UPS](power.md))
 - [x] Find out why VM 100 unifi sometimes ignores shutdown requests for 3 min
